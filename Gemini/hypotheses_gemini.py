@@ -4,7 +4,7 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
-from data_cleaning import df_customers, df_usage, df_tickets
+from Gemini.data_cleaning_gemini import df_customers, df_usage, df_tickets
 
 
 
