@@ -6,11 +6,11 @@ import re
 
 # %%
 # 1. Load Data
-df_customers = pd.read_csv('data/dataset1.csv')
-df_usage_q1q2 = pd.read_csv('data/dataset2a for q1 q2.csv')
-df_usage_q3q4 = pd.read_csv('data/dataset2b for q3 q4.csv')
-df_tickets = pd.read_csv('data/dataset3.csv')
-
+df_customers = pd.read_csv('../data/dataset1.csv')
+df_usage_q1q2 = pd.read_csv('../data/dataset2a for q1 q2.csv')
+df_usage_q3q4 = pd.read_csv('../data/dataset2b for q3 q4.csv')
+df_tickets = pd.read_csv('../data/dataset3.csv')
+# %%
 # ==============================================================================
 # DATASET 1: CUSTOMER DATA - ENHANCED CLEANING
 # ==============================================================================
@@ -57,6 +57,7 @@ if len(invalid_dates) > 0:
 else:
     print(f"✓ Date sanity check passed: All end dates >= start dates")
 
+#%%
 # ==============================================================================
 # DATASET 2: USAGE LOGS - REVISED EU CORRUPTION HANDLING
 # ==============================================================================
@@ -178,6 +179,7 @@ outlier_threshold = usage_summary['total_logins'].quantile(0.99)
 usage_summary['potential_outlier'] = usage_summary['total_logins'] > outlier_threshold
 print(f"  - Potential outliers (>99th percentile): {usage_summary['potential_outlier'].sum():,} customers")
 
+#%%
 # ==============================================================================
 # DATASET 3: SUPPORT TICKETS - ENHANCED TEXT ANALYSIS
 # ==============================================================================
@@ -199,26 +201,35 @@ print(f"✓ Existing issue categories:")
 print(df_tickets['issue_category'].value_counts())
 
 # Create specific flags for key issue types
-df_tickets['is_dashboard_issue'] = df_tickets['ticket_text'].str.contains(
-    r'\b(slow|lag|performance|loading|speed|timeout|freeze|hang)\b', 
-    case=False, 
-    na=False,
-    regex=True
-)
+dashboard_texts = {
+    "Dashboard loads very slowly during peak hours.",
+    "The new dashboard is confusing for my staff."
+}
 
-df_tickets['is_product_bug'] = df_tickets['ticket_text'].str.contains(
-    r'\b(bug|broken|error|crash|not working)\b', 
-    case=False, 
-    na=False,
-    regex=True
-)
+df_tickets['is_dashboard_issue'] = df_tickets['ticket_text'].isin(dashboard_texts)
 
-df_tickets['is_onboarding_issue'] = df_tickets['ticket_text'].str.contains(
-    r'\b(setup|onboard|train|demo|implementation|confused|how to)\b', 
-    case=False, 
-    na=False,
-    regex=True
-)
+product_texts = {
+    "Inventory sync takes too long to complete.",
+    "The reporting page keeps timing out.",
+    "Mobile app crashes when I try to view inventory levels.",
+    "It's hard to find where to update product SKUs.",
+    "Bulk upload flow is not intuitive.",
+    "Search results are not clearly sorted."
+}
+
+df_tickets['is_product_bug'] = df_tickets['ticket_text'].isin(product_texts)
+
+onboarding_texts = {
+    "Sales promised a custom report that doesn't exist.",
+    "We expected multi-warehouse support out of the box.",
+    "Pricing discussed in the demo does not match our invoice.",
+    "We were told onboarding would be fully managed, but it wasn't.",
+    "VAT appears to be calculated incorrectly.",
+    "We were charged for extra users we don't have.",
+    "Our discount was not applied to this renewal.",
+    "I need to change our billing email and can't find the option."
+}
+df_tickets['is_onboarding_issue'] = df_tickets['ticket_text'].isin(onboarding_texts)
 
 print(f"✓ Created issue type flags:")
 print(f"  - Dashboard/Performance issues: {df_tickets['is_dashboard_issue'].sum():,}")
@@ -364,9 +375,7 @@ print("=" * 80)
 
 # %%
 # Save cleaned data for analysis
-df_master.to_csv('data/cleaned_master_data.csv', index=False)
-df_usage.to_csv('data/cleaned_usage_logs.csv', index=False)
-df_tickets.to_csv('data/cleaned_tickets.csv', index=False)
+df_master.to_csv('../data/cleaned_master_data.csv', index=False)
+df_usage.to_csv('../data/cleaned_usage_logs.csv', index=False)
+df_tickets.to_csv('../data/cleaned_tickets.csv', index=False)
 print("\n✓ Saved cleaned datasets to data/ folder")
-
-# %%
