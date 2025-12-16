@@ -7,7 +7,7 @@ import seaborn as sns
 sns.set_style("whitegrid")
 plt.rcParams['figure.figsize'] = (14, 8)
 
-df = pd.read_csv('data/cleaned_master_data.csv')
+df = pd.read_csv('../data/cleaned_master_data.csv')
 df['contract_start_date'] = pd.to_datetime(df['contract_start_date'])
 df['contract_end_date'] = pd.to_datetime(df['contract_end_date'])
 df['acquisition_quarter'] = pd.to_datetime(df['acquisition_quarter']).dt.to_period('Q')
@@ -26,8 +26,8 @@ dashboard_launch = pd.to_datetime('2024-07-01')
 df['was_active_pre'] = df['contract_start_date'] < dashboard_launch
 
 # Dashboard complaints analysis
-dash_churn = df.groupby('is_churned')['dashboard_issue_count'].mean()
-print(f"\nRetained: {dash_churn[0]:.2f} complaints | Churned: {dash_churn[1]:.2f} complaints")
+dash_churn = df.groupby('is_churned')['dashboard_issue_count'].mean() * 100
+print(f"\nRetained: {dash_churn[0]:.2f}% complaints | Churned: {dash_churn[1]:.2f}% complaints")
 
 fig, axes = plt.subplots(1, 2, figsize=(14, 6))
 fig.suptitle('HYPOTHESIS A: Dashboard Speed', fontsize=16, fontweight='bold')
@@ -286,4 +286,5 @@ else:
 print("\n" + "="*80)
 print("✅ ANALYSIS COMPLETE")
 print("="*80)
-# %%
+
+#%%
