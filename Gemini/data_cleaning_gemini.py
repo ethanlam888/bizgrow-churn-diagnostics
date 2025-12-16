@@ -3,14 +3,17 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-
 # %%
 # 1. Load Data
-df_customers = pd.read_csv('data/dataset1.csv')
-df_usage_q1q2 = pd.read_csv('data/dataset2a for q1 q2.csv')
-df_usage_q3q4 = pd.read_csv('data/dataset2b for q3 q4.csv')
-df_tickets = pd.read_csv('data/dataset3.csv')
+df_customers = pd.read_csv('../data/dataset1.csv')
+df_usage_q1q2 = pd.read_csv('../data/dataset2a for q1 q2.csv')
+df_usage_q3q4 = pd.read_csv('../data/dataset2b for q3 q4.csv')
+df_tickets = pd.read_csv('../data/dataset3.csv')
 
+# %%
+df_usage_q3q4.head()
+
+#%%
 # --- CLEANING DATASET 1 (Customers) ---
 # Fix corrupted company size buckets
 size_map = {
@@ -47,3 +50,4 @@ df_tickets['created_at'] = pd.to_datetime(df_tickets['created_at'])
 
 print("Cleaning Complete. No warnings.")
 # %%
+
